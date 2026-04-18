@@ -74,6 +74,19 @@ As shown in the workflow (see paper), the pipeline includes:
 - Classification (Real vs Fake)
 
 ---
+## 📁 Source Code (src)
+
+All model implementations are available in the `src/` directory.
+
+### ▶️ How to Run
+1. Download the **FakeAVCeleb dataset** and place it in the project directory.
+2. Navigate to the `src/` folder.
+3. Run the individual Python files to train or evaluate each model.
+
+### 📦 Models
+All trained model files are available in the `Model/` folder.
+
+---
 👨‍💻 Author
 
 Shreyash Patil
