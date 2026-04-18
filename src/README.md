@@ -1,1 +1,3 @@
-All of your source code (and other program resources) should be placed in this sub-directory.
+- Download the FakeAVCeleb dataset and place it in the project directory.
+- Navigate to the `src/` folder and run the Python files to execute each model.
+- Pretrained models are available in the `Model/` folder.
