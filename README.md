@@ -1,50 +1,83 @@
-# MCM PRACTICUM
+# 🎭 Deepfake Detection using CNN, LSTM & Hybrid CNN–LSTM
 
-This is a template for MCM practicums.  Please read these instructions carefully.
+## 📌 Overview
+This project focuses on detecting deepfake content using both **single-modality (audio/video)** and **multimodal (audio-visual)** approaches. The system evaluates and compares three architectures: CNN, LSTM, and a hybrid CNN–LSTM model.
 
-This file is written in
-[markdown](https://guides.github.com/features/mastering-markdown/).  Markdown
-is a suitable format for documents stored in git repositories.
+The goal is to identify manipulated media by leveraging both **spatial (video)** and **temporal (audio)** features.
 
-## Instructions
+---
 
-You *must* do the following:
+## 🚀 Key Highlights
+- 🔍 Detects deepfake content from **audio and video**
+- 🧠 Implements:
+  - CNN (video/audio features)
+  - LSTM (temporal audio patterns)
+  - Hybrid CNN + LSTM (multimodal fusion)
+- 🎯 Achieved **93% accuracy and F1-score** using multimodal learning
+- 📊 Comparative analysis of single vs multimodal models
+- 🛡️ Applications in **media verification & cybersecurity**
 
-1 - Fork this repo.
+---
 
-2 - There is no need to rename your fork but if you wish to do so please use
-     the format:
+## 📂 Dataset
+This project uses the **FakeAVCeleb dataset**, a large-scale benchmark for multimodal deepfake detection.
 
-     2025-mcm-username
+- ~25,000 fake videos and ~500 real videos
+- Contains **tampered audio + video**
+- Diverse scenarios (lighting, background, identities)
+- Train-test split: **80% training / 20% testing**
 
-replacing `username` with your School of Computing login name.
+---
 
-For example, if Stephen Blott were to be doing an MCM practicum, he would rename
-his repo as:
+## ⚙️ Methodology
 
-     2025-mcm-sblott
+### 🔹 Video Processing
+- Extract frames using OpenCV
+- Detect and crop faces
+- Resize frames to **64×64**
+- Sequence length: **60 frames per video**
 
+### 🔹 Audio Processing
+- Convert audio to **16kHz mono**
+- Extract **MFCC features**
+- Segment into **2-second windows**
+- Resize to match CNN input format
 
-You should also update the *Project description*.
+### 🔹 Models Used
+- **CNN** → Spatial feature extraction
+- **LSTM** → Temporal sequence learning
+- **CNN + LSTM** → Combined audio-visual fusion
 
-3 - This directory has two important sub-directories.
+---
 
-- All of your source code should be placed in the `src` sub-directory.
+## 📈 Results
 
-- All of your documentation should be placed in the `docs` sub-directory.
+| Model | Accuracy | F1 Score |
+|------|---------|----------|
+| Video-only CNN | 87% | 85% |
+| Audio-only LSTM | 86% | 86% |
+| **CNN + LSTM (Multimodal)** | **93%** | **93%** |
 
-4 - There is further important documentation in the `docs` directory.  Read that next.
+👉 Multimodal learning significantly outperforms single-modality approaches. :contentReference[oaicite:0]{index=0}
 
-When you are have followed all of these instructions and are sure that you
-understand what is expected, you may replace the contents of this file with a
-brief description of your project (two or three paragraphs).
+---
 
-## Additional Resources
+## 🧠 Model Architecture
+- CNN layers for feature extraction (32 → 64 → 128 filters)
+- LSTM with 128 units for sequence learning
+- Fully connected layer + Softmax for classification
 
-- Git [cheat sheet](https://gitlab.computing.dcu.ie/sblott/local-gitlab-documentation/blob/master/cheat-sheet.md)
-- Gitlab [CI environment](https://gitlab.computing.dcu.ie/sblott/docker-ci-environment) and it's [available software](https://gitlab.computing.dcu.ie/sblott/docker-ci-environment/blob/master/Dockerfile)
-- Example projects with CI configured:
-   * [Python](https://gitlab.computing.dcu.ie/sblott/test-project-python)
-   * [Java](https://gitlab.computing.dcu.ie/sblott/test-project-java)
-   * [MySql](https://gitlab.computing.dcu.ie/sblott/test-project-mysql)
-# DeepFake-Detection
+As shown in the workflow (see paper), the pipeline includes:
+- Data preprocessing
+- Feature extraction
+- Model training
+- Classification (Real vs Fake)
+
+---
+👨‍💻 Author
+
+Shreyash Patil
+AI/ML Engineer
+
+LinkedIn: https://www.linkedin.com/in/shreyash-avinash-patil/
+
