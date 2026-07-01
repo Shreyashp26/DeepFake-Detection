@@ -58,7 +58,7 @@ This project uses the **FakeAVCeleb dataset**, a large-scale benchmark for multi
 | Audio-only LSTM | 86% | 86% |
 | **CNN + LSTM (Multimodal)** | **93%** | **93%** |
 
-👉 Multimodal learning significantly outperforms single-modality approaches. :contentReference[oaicite:0]{index=0}
+👉 Multimodal learning significantly outperforms single-modality approaches. 
 
 ---
 
