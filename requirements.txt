@@ -1,0 +1,11 @@
+# Notebooks were written with Python 3.9 (conda env "deepfake_env").
+# Versions are not pinned because the original ones were not recorded;
+# add them with `pip freeze` once you have a working environment.
+tensorflow
+numpy
+opencv-python
+librosa
+scikit-learn
+tqdm
+jupyter
+# System tool (not a pip package): ffmpeg, used by Audio_Preprocessing to extract audio.

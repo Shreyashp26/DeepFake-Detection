@@ -1,3 +1,3 @@
 - Download the FakeAVCeleb dataset and place it in the project directory.
-- Navigate to the `src/` folder and run the Python files to execute each model.
-- Pretrained models are available in the `Model/` folder.
+- Open the notebooks in the `src/` folder in Jupyter (see the main README for the run order).
+- Pretrained models are in the `Model/` folder (Git LFS).

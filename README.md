@@ -25,23 +25,21 @@ This project uses the **FakeAVCeleb dataset**, a large-scale benchmark for multi
 - ~25,000 fake videos and ~500 real videos
 - Contains **tampered audio + video**
 - Diverse scenarios (lighting, background, identities)
-- Train-test split: **80% training / 20% testing**
+- Split: **70% train / 15% validation / 15% test** (stratified, `random_state=42`)
 
 ---
 
 ## ⚙️ Methodology
 
 ### 🔹 Video Processing
-- Extract frames using OpenCV
-- Detect and crop faces
-- Resize frames to **64×64**
+- Extract 60 evenly spaced frames per video using OpenCV
+- Resize frames to **64×64** (the code in this repo does not detect or crop faces)
 - Sequence length: **60 frames per video**
 
 ### 🔹 Audio Processing
 - Convert audio to **16kHz mono**
 - Extract **MFCC features**
-- Segment into **2-second windows**
-- Resize to match CNN input format
+- Convert each clip's MFCCs into a **64×64×3 image** for the CNN/LSTM input
 
 ### 🔹 Models Used
 - **CNN** → Spatial feature extraction
@@ -63,9 +61,12 @@ This project uses the **FakeAVCeleb dataset**, a large-scale benchmark for multi
 ---
 
 ## 🧠 Model Architecture
-- CNN layers for feature extraction (32 → 64 → 128 filters)
-- LSTM with 128 units for sequence learning
-- Fully connected layer + Softmax for classification
+Fusion model (`src/Fusion_Model.ipynb`):
+- Video branch: TimeDistributed CNN (32 → 64 filters) followed by an LSTM with 64 units
+- Audio branch: CNN (32 → 64 filters) on the MFCC image
+- Both branches are concatenated, then Dense layers and a Softmax output
+
+The audio-only LSTM uses 128 and 64 units; the video-only CNN looks at the middle frame only.
 
 As shown in the workflow (see paper), the pipeline includes:
 - Data preprocessing
@@ -79,12 +80,18 @@ As shown in the workflow (see paper), the pipeline includes:
 All model implementations are available in the `src/` directory.
 
 ### ▶️ How to Run
-1. Download the **FakeAVCeleb dataset** and place it in the project directory.
-2. Navigate to the `src/` folder.
-3. Run the individual Python files to train or evaluate each model.
+1. Install dependencies: `pip install -r requirements.txt`, plus [ffmpeg](https://ffmpeg.org/) on your system.
+2. Download the **FakeAVCeleb dataset** and point to it: `export FAKEAVCELEB_PATH=/path/to/fakeavceleb`.
+3. In `src/`, open the notebooks in Jupyter and run them in this order: `Video_Preprocessing`, `Audio_Preprocessing`, then the model notebooks (`Cnn_Video`, `Lstm_Video`, `Cnn_Audio`, `Lstm_audio`, `Fusion_Model`).
 
 ### 📦 Models
-All trained model files are available in the `Model/` folder.
+Trained model files are in `src/Model/` and stored with **Git LFS** (run `git lfs pull` after cloning).
+
+### ⚠️ Evaluation notes and known gaps
+- The notebooks build a **balanced subset**: one real and one fake video per identity (the audio notebook caps each class at 200 clips). That makes the dataset small, so the test set is small too and a single clip moves the score by roughly 1–2 points. Treat the table above as indicative, not as a benchmark.
+- The split is random per clip and not grouped by person, so the same identity can appear in train and test.
+- The single-modality notebooks print a `classification_report` on the test split. **The fusion notebook does not yet include its own test evaluation or the code that aligns video and audio samples** (see the note at the top of `Fusion_Model.ipynb`).
+- Audio clips are sampled with an unseeded `random.shuffle`, so reruns can differ.
 
 ---
 👨‍💻 Author
